@@ -1,0 +1,29 @@
+[
+    [
+        { "marca": "Volkswagen", "modelo": "Virtus", "precio": 32000000, "activo": true, "imagen": "Auto1.jpg", "fechaSalida": "2023-10-15" },
+        { "marca": "Ford", "modelo": "Territory", "precio": 58367200, "activo": true, "imagen": "Auto2.jpg", "fechaSalida": "2024-01-20" },
+        { "marca": "Volkswagen", "modelo": "Golf GTI", "precio": 42000000, "activo": true, "imagen": "Auto3.jpg", "fechaSalida": "2023-05-10" },
+        { "marca": "Chevrolet", "modelo": "Onix", "precio": 15000000, "activo": true, "imagen": "Auto4.jpg", "fechaSalida": "2022-08-05" },
+        { "marca": "Chevrolet", "modelo": "Sonic", "precio": 12000000, "activo": true, "imagen": "Auto5.jpeg", "fechaSalida": "2016-04-12" },
+        { "marca": "Toyota", "modelo": "Yaris", "precio": 20000000, "activo": true, "imagen": "Auto6.jpg", "fechaSalida": "2023-11-22" },
+        { "marca": "Peugeot", "modelo": "208", "precio": 11000000, "activo": true, "imagen": "Auto7.jpg", "fechaSalida": "2024-02-18" },
+        { "marca": "Peugeot", "modelo": "206", "precio": 9000000, "activo": true, "imagen": "Auto8.jpg", "fechaSalida": "2008-06-15" },
+        { "marca": "Toyota", "modelo": "Yaris Hatchback", "precio": 30000000, "activo": true, "imagen": "Auto9.jpg", "fechaSalida": "2023-12-01" },
+        { "marca": "Chevrolet", "modelo": "Aveo", "precio": 22000000, "activo": true, "imagen": "Auto10.png", "fechaSalida": "2018-09-10" },
+        { "marca": "Ford", "modelo": "Ka", "precio": 6000000, "activo": true, "imagen": "Auto11.jpg", "fechaSalida": "2019-11-25" },
+        { "marca": "Toyota", "modelo": "Corolla GRR-Sport", "precio": 37000000, "activo": true, "imagen": "Auto15.jpeg", "fechaSalida": "2024-03-10" },
+        { "marca": "Toyota", "modelo": "Hilux", "precio": 35000000, "activo": true, "imagen": "Auto16.jpeg", "fechaSalida": "2024-04-05" }
+    ],
+    [
+        { "marca": "Suzuki", "modelo": "GN 125", "precio": 4000000, "activo": true, "imagen": "Moto1.png", "fechaSalida": "2022-05-10" },
+        { "marca": "Yamaha", "modelo": "FZ-S", "precio": 5500000, "activo": true, "imagen": "Moto2.jpg", "fechaSalida": "2023-08-15" },
+        { "marca": "Kawasaki", "modelo": "Z900", "precio": 30000000, "activo": true, "imagen": "Moto3.jpg", "fechaSalida": "2024-02-20" },
+        { "marca": "Suzuki", "modelo": "Gixxer SF", "precio": 5550000, "activo": true, "imagen": "Moto4.jpg", "fechaSalida": "2023-11-05" },
+        { "marca": "Yamaha", "modelo": "MT-03", "precio": 12435000, "activo": true, "imagen": "Moto5.png", "fechaSalida": "2024-01-12" },
+        { "marca": "Yamaha", "modelo": "YZF-R1", "precio": 60000000, "activo": true, "imagen": "Moto6.jpg", "fechaSalida": "2023-09-30" },
+        { "marca": "Suzuki", "modelo": "Gixxer 250", "precio": 9000000, "activo": true, "imagen": "Moto7.png", "fechaSalida": "2022-07-22" },
+        { "marca": "Suzuki", "modelo": "AX100", "precio": 2000000, "activo": true, "imagen": "Moto8.png", "fechaSalida": "2021-04-18" },
+        { "marca": "Yamaha", "modelo": "FZ-X", "precio": 6000000, "activo": true, "imagen": "Moto9.png", "fechaSalida": "2024-03-05" },
+        { "marca": "Honda", "modelo": "CBR600RR", "precio": 39000000, "activo": true, "imagen": "Moto10.jpeg", "fechaSalida": "2024-05-25" }
+    ]
+]

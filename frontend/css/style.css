@@ -1,0 +1,63 @@
+.pantalla-bienvenida { 
+    display: flex;
+    flex-direction: column;
+    height: 100vh; 
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../Imagenes/Fondo2.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.main-login{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.caja-login { 
+    background-color: var(--fondo-cajas); 
+    color: var(--texto-principal);
+    padding: 40px; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+    width: 90%; 
+    max-width: 400px; 
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.caja-login h2 { 
+    margin-bottom: 20px; 
+}
+
+.caja-login p {
+    margin-bottom: 15px;
+}
+
+.caja-login input { 
+    width: 100%; 
+    padding: 12px; 
+    margin-bottom: 20px; 
+    border: 1px solid var(--borde-cajas); 
+    background-color: var(--fondo-principal);
+    color: var(--texto-principal);
+    border-radius: 5px; 
+    font-size: 1rem;
+}
+
+.btn-ingresar { 
+    width: 100%; 
+    padding: 12px; 
+    background-color: var(--boton-color-naranja); 
+    color: var(--texto-principal); 
+    border: none; 
+    border-radius: 5px; 
+    font-size: 1.1rem; 
+    cursor: pointer; 
+    font-weight: bold;
+}
+
+.btn-ingresar:hover { 
+    background-color: var(--boton-color-naranja-osc); 
+}

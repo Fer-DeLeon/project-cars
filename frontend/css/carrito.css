@@ -1,0 +1,99 @@
+section {
+    grid-area: section;
+    padding: 20px;
+}
+
+#contenedor-items {
+    display: flex;
+}
+
+.div-total{
+    color: var(--color-descripcion);
+}
+
+.btn-c{
+    background-color: var(--header-color);
+    color: var(--texto-principal);
+}
+
+.btn-c:hover{
+    background-color: var(--header-color);
+    color: var(--color-categoria);
+}
+
+.contenedor h2 {
+    color: var(--texto-principal);
+    border-bottom: 2px solid var(--borde-cajas);
+    padding: 10px;
+}
+
+.lista-carrito .tarjeta p {
+    margin: 0;
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.resumen-compra {
+    background-color: var(--fondo-cajas);
+    border: 1px solid var(--borde-cajas);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 100px;
+}
+
+.resumen-compra h3 {
+    color: var(--texto-principal);
+    font-size: 1.5rem;
+    border-bottom: 1px solid var(--borde-cajas);
+    padding-bottom: 15px;
+}
+
+#btn-volver {
+    background-color: var(--boton-color-naranja);
+    color: var(--texto-principal);
+}
+
+#btn-volver:hover {
+    background-color: var(--boton-color-naranja-osc);
+    color: var(--texto-principal);
+}
+
+#btn-borrar {
+    background-color: var(--boton-color-borrar);
+    color: var(--texto-principal);
+}
+
+#btn-borrar:hover {
+    background-color: var(--boton-color-borrar-osc);
+    color: var(--texto-principal);
+}
+
+#btn-comprar {
+    background-color: var(--boton-color-naranja);
+    color: var(--texto-principal);
+}
+
+#btn-comprar:hover {
+    background-color: var(--boton-color-naranja-osc);
+    color: var(--texto-principal);
+}
+
+@media (max-width: 800px) {
+    .contenedor {
+        grid-template-columns: 1fr;
+    }
+
+    .lista-carrito .tarjeta {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .lista-carrito .tarjeta img {
+        height: 150px;
+    }
+
+    .resumen-compra {
+        position: static;
+    }
+}

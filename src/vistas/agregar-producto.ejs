@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Producto - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body style="background-color: var(--fondo-cuerpo, #f8f9fa);">
+
+<div class="container mt-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+        <div class="card-header text-white d-flex justify-content-between align-items-center" style="background-color: #f35b04; border-bottom: none;">
+            <h4 class="m-0 fw-bold"><%= modoEdicion ? 'Editar Producto' : 'Cargar Nuevo Producto' %></h4>
+            <a href="/admin/dashboard" class="btn btn-sm btn-light fw-bold" style="color: #f35b04;">Volver</a>
+        </div>
+        <div class="card-body">
+            <form action="<%= modoEdicion ? `/admin/vehiculo/actualizar/${producto.tipo.toLowerCase()}/${producto.id}` : '/admin/vehiculo/crear' %>" method="POST" enctype="multipart/form-data">
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Categoría</label>
+                    <select name="tipo" class="form-select" required>
+                        <option value="" <%= !modoEdicion ? 'selected' : '' %> disabled>Seleccione Auto o Moto...</option>
+                        <option value="auto" <%= modoEdicion && producto.tipo.toLowerCase() === 'auto' ? 'selected' : '' %>>Auto</option>
+                        <option value="moto" <%= modoEdicion && producto.tipo.toLowerCase() === 'moto' ? 'selected' : '' %>>Moto</option>
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Marca</label>
+                        <input type="text" name="marca" class="form-control" value="<%= modoEdicion ? producto.marca : '' %>" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Modelo</label>
+                        <input type="text" name="modelo" class="form-control" value="<%= modoEdicion ? producto.modelo : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Precio</label>
+                        <input type="number" step="0.01" name="precio" class="form-control" value="<%= modoEdicion ? producto.precio : '' %>" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-bold">Fecha de Salida</label>
+                        <input type="date" name="fechaSalida" class="form-control" value="<%= modoEdicion ? producto.fechaSalida : '' %>" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Estado Inicial</label>
+                    <select name="activo" class="form-select">
+                        <option value="true" <%= modoEdicion && producto.activo ? 'selected' : '' %>>Activo (Visible)</option>
+                        <option value="false" <%= modoEdicion && !producto.activo ? 'selected' : '' %>>Inactivo (Oculto)</option>
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-bold">Imagen del Vehículo</label>
+                    <input type="file" name="imagen" class="form-control" accept="image/*" <%= modoEdicion ? '' : 'required' %>>
+                    
+                    <% if (modoEdicion && producto.imagen) { %>
+                        <small class="text-muted d-block mt-2">Imagen actual: <%= producto.imagen %></small>
+                    <% } %>
+                </div>
+
+                <button type="submit" class="btn w-100 fw-bold py-2 shadow-sm" style="background-color: #f35b04; color: white; border: none;">
+                    <%= modoEdicion ? 'Guardar Cambios' : 'Agregar Producto' %>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

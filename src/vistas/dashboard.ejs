@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Cars - Panel de Administración</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/3204/3204090.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/productos.css">
+    <link rel="stylesheet" href="/css/carrito.css"> 
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+    <main class="flex-grow-1 d-flex flex-column">
+        
+        <header class="header-tp d-flex justify-content-between align-items-center p-3 shadow-sm mb-0">
+            <div class="header-izq d-flex align-items-center gap-3">
+                <a href="http://127.0.0.1:5500/frontend/index.html" class="d-flex align-items-center gap-3 text-decoration-none text-reset">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3204/3204090.png" alt="Logo Project Cars" style="width: 40px;">
+                    <h1 class="m-0 fs-4"> Project Cars 
+                        <span class="badge fs-6 ms-2" style="background-color: #ffaa66cb; color: #1a1a1a;">Modo Administrador</span>
+                    </h1>
+                </a>
+            </div>
+            <div class="header-acciones d-flex align-items-center gap-3">
+                <a href="http://127.0.0.1:5500/frontend/index.html" class="btn fw-bold d-flex align-items-center gap-2 text-nowrap text-white" id="btn-volver" style="color: white;">
+                    Salir
+                </a>
+                <button id="btn-tema" class="btn-tema"></button>
+            </div>
+        </header>
+
+        <div class="d-flex flex-column flex-md-row flex-grow-1"> 
+            <nav class="p-4" style="min-width: 250px; background-color: var(--fondo-cajas); border-right: 1px solid var(--borde-cajas);">
+                
+                <h3 class="filtro-categorias fs-6 mb-4 p-2 fw-bold border-bottom">Categorías</h3>
+
+                <div class="d-flex flex-column gap-2">
+                    <button id="btn-autos" onclick="window.location.href='/admin/dashboard?filtro=autos'" 
+                        class="btn-filtro w-100 text-start <%= filtroActivo === 'autos' ? 'fw-bold' : '' %>" 
+                        <%- filtroActivo === 'autos' ? 'style="background-color: rgba(243, 91, 4, 0.15); border-left: 4px solid #f35b04;"' : '' %>>
+                        Autos
+                    </button>
+
+                    <button id="btn-motos" onclick="window.location.href='/admin/dashboard?filtro=motos'" 
+                        class="btn-filtro w-100 text-start <%= filtroActivo === 'motos' ? 'fw-bold' : '' %>" 
+                        <%- filtroActivo === 'motos' ? 'style="background-color: rgba(243, 91, 4, 0.15); border-left: 4px solid #f35b04;"' : '' %>>
+                        Motos
+                    </button>
+
+                    <button id="btn-traer-todos" onclick="window.location.href='/admin/dashboard?filtro=todos'" 
+                        class="btn-filtro w-100 text-start <%= filtroActivo === 'todos' ? 'fw-bold' : '' %>" 
+                        <%- filtroActivo === 'todos' ? 'style="background-color: rgba(243, 91, 4, 0.15); border-left: 4px solid #f35b04;"' : '' %>>
+                        Todos
+                    </button>
+                </div>
+
+                 <a href="/admin/agregar-producto" class="btn w-100 fw-bold fs-5 mt-5 shadow-sm text-center" style="background-color: #f35b04; color: white; padding: 8px; text-decoration: none; display: block;">
+                    Agregar Producto
+                </a>
+                <a href="/ventas/descargar-excel" class="btn w-100 fw-bold fs-5 mt-3 shadow-sm text-center d-flex justify-content-center align-items-center gap-2" style="background-color: #198754; color: white; padding: 8px; text-decoration: none;">
+                    <i class="bi bi-file-earmark-excel-fill"></i> Descargar Ventas
+                </a>
+            </nav>
+
+           
+
+            <section id="principal" class="flex-grow-1 p-4 p-md-5">
+                <div style="max-width: 1220px; margin: 0 auto;">
+                    
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                        <h2 class="m-0 fw-bold">PRODUCTOS</h2>
+                        <div class="input-group" style="max-width: 350px;">
+                            <input type="text" id="buscador" class="form-control" placeholder="Buscar vehículo">
+                        </div>
+                    </div>
+
+                    <div id="lista-productos-admin" class="d-flex flex-column gap-3">
+                        
+                        <% vehiculos.forEach(vehiculo => { %>
+                            
+                            <div class="card shadow-sm border-0" style="background-color: var(--fondo-cajas);">
+                                <div class="card-body p-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                                    
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div style="width: 80px; height: 60px; background-color: #ccc; border-radius: 5px; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+    
+                                            <% if (vehiculo.imagen) { %>
+                                            <img src="/imagenes/vehiculos/<%= vehiculo.imagen %>" 
+                                                alt="<%= vehiculo.marca %>" 
+                                                style="width: 100%; height: 100%; object-fit: cover;">
+                                            <% } else { %>
+                                               <i class="bi <%= vehiculo.tipo === 'Auto' ? 'bi-car-front-fill' : 'bi-bicycle' %> fs-3 text-secondary"></i>
+                                            <% } %>
+
+                                        </div>
+                                        <div>
+                                            <h5 class="m-0 fw-bold" style="color: var(--texto-principal);"><%= vehiculo.marca %> <%= vehiculo.modelo %></h5>
+                                            <p class="m-0 text-muted" style="font-size: 0.9rem;"><%= vehiculo.tipo %> • $<%= vehiculo.precio %></p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="d-flex gap-2">
+                                        <a href="/admin/vehiculo/editar/<%= vehiculo.tipo.toLowerCase() %>/<%= vehiculo.id %>" class="btn fw-bold px-3" style="background-color: #ffaa66cb; color: #1a1a1a; border: none;">
+                                            Editar
+                                        </a>
+                                        <button class="btn <%= vehiculo.activo ? 'btn-danger' : 'btn-success' %> fw-bold px-3" 
+                                                data-bs-toggle="modal" 
+                                                data-bs-target="#modalAltaBaja"
+                                                data-id="<%= vehiculo.id %>"
+                                                data-tipo="<%= vehiculo.tipo.toLowerCase() %>"
+                                                data-activo="<%= vehiculo.activo %>">
+                                            <%= vehiculo.activo ? 'Eliminar' : 'Activar' %>
+                                        </button>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+
+                        <% }) %> 
+                    </div>
+
+                    <% if (totalPaginas > 1) { %>
+                        <div class="paginacion d-flex justify-content-center align-items-center gap-3 mt-5">
+                            
+                            <% if (paginaActual === 1) { %>
+                                <button class="btn-p btn px-4 border-0" disabled>Anterior</button>
+                            <% } else { %>
+                                <a href="/admin/dashboard?page=<%= paginaActual - 1 %>&filtro=<%= filtroActivo %>" class="btn-p btn px-4 border-0 text-decoration-none">
+                                    Anterior
+                                </a>
+                            <% } %>
+
+                            <% for(let i = 1; i <= totalPaginas; i++) { %>
+                                <a href="/admin/dashboard?page=<%= i %>&filtro=<%= filtroActivo %>" 
+                                   class="btn-p btn border-0 text-decoration-none"
+                                   <%- paginaActual === i ? 'style="background-color: #f35b04; color: white; box-shadow: 0 4px 10px rgba(255, 107, 53, 0.3);"' : '' %>>
+                                   <%= i %>
+                                </a>
+                            <% } %>
+
+                            <% if (paginaActual === totalPaginas) { %>
+                                <button class="btn-p btn px-4 border-0" disabled>Siguiente</button>
+                            <% } else { %>
+                                <a href="/admin/dashboard?page=<%= paginaActual + 1 %>&filtro=<%= filtroActivo %>" class="btn-p btn px-4 border-0 text-decoration-none">
+                                    Siguiente
+                                </a>
+                            <% } %>
+
+                        </div>
+                    <% } %>
+
+                </div>
+            </section>
+        </div>
+
+        <div class="modal fade" id="modalAltaBaja" tabindex="-1" aria-labelledby="modalLabelAltaBaja" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form id="form-estado-vehiculo" action="/admin/vehiculo/estado" method="POST" class="w-100">
+                    <div class="modal-content" style="background-color: var(--fondo-cajas); color: var(--texto-principal); border: 1px solid var(--borde-cajas);">
+                        
+                        <div class="modal-header border-bottom-0">
+                            <h1 class="modal-title fs-5 fw-bold text-danger" id="modalLabelAltaBaja"><i class="bi bi-exclamation-triangle-fill me-2"></i>Atención</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(var(--filtro-close, 0));"></button>
+                        </div>
+                        
+                        <div class="modal-body fs-5 text-center py-4" id="texto-modal-estado">
+                            ¿Estás seguro que deseas cambiar el estado de este producto?
+                        </div>
+
+                        <input type="hidden" name="id" id="modal-input-id">
+                        <input type="hidden" name="estadoActual" id="modal-input-estado">
+
+                        <div class="modal-footer border-top-0 justify-content-center gap-3">
+                            <button type="button" class="btn btn-secondary px-4 fw-bold" data-bs-dismiss="modal">NO</button>
+                            <button type="submit" class="btn px-4 fw-bold" style="background-color: #f35b04; color: white;">SÍ</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer-f text-center py-3 mt-auto w-100 border-top">
+        <div class="container">
+            <p class="m-0 fs-6">
+                &copy; 2026 Project Cars. Desarrollado por <strong>Patricio Capparelli</strong>,
+                <strong>Fernando De Leon</strong>, <strong>Juan Pablo Juarez</strong>.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const modalAltaBaja = document.getElementById('modalAltaBaja');
+        if (modalAltaBaja) {
+            modalAltaBaja.addEventListener('show.bs.modal', event => {
+
+                const button = event.relatedTarget; 
+
+                const id = button.getAttribute('data-id');
+                const activo = button.getAttribute('data-activo'); 
+
+                document.getElementById('modal-input-id').value = id;
+                document.getElementById('modal-input-estado').value = activo;
+
+                const textoModal = document.getElementById('texto-modal-estado');
+                if (activo === 'true') {
+                    textoModal.innerHTML = `¿Estás seguro que deseas <strong>DAR DE BAJA</strong> este vehículo?<br>`;
+                } else {
+                    textoModal.innerHTML = `¿Estás seguro que deseas <strong>ACTIVAR</strong> este vehículo?<br>`;
+                }
+            });
+        }
+    </script>
+    
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    
+    <script type="module">
+        import { cambiarTema } from "/js/tema.js";
+        cambiarTema();
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const parametros = new URLSearchParams(window.location.search);
+            let textoAlerta = "";
+
+            if (parametros.get("agregado") === "true") {
+                textoAlerta = "<strong>¡Éxito!</strong> Vehículo agregado correctamente al catálogo.";
+            } else if (parametros.get("editado") === "true") {
+                textoAlerta = "<strong>¡Éxito!</strong> Los cambios se guardaron correctamente.";
+            }
+
+            if (textoAlerta) {
+                const alerta = document.createElement("div");
+                alerta.className = "alert alert-success alert-dismissible fade show position-fixed top-0 end-0 m-4 shadow-lg";
+                alerta.style.zIndex = "1050"; 
+                alerta.innerHTML = `
+                    <i class="bi bi-check-circle-fill me-2"></i>
+                    ${textoAlerta}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                `;
+                
+                document.body.appendChild(alerta);
+
+                setTimeout(() => {
+                    alerta.classList.remove("show");
+                    setTimeout(() => alerta.remove(), 150);
+                }, 4000);
+
+                window.history.replaceState(null, '', window.location.pathname);
+            }
+        });
+    </script>
+
+</body>
+</html>

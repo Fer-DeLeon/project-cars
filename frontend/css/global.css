@@ -1,0 +1,135 @@
+:root {
+    --fondo-principal: #FFFFFF;
+    --texto-principal: #333333;
+    --fondo-cajas: #f4f4f4;
+    --borde-cajas: #dddddd;
+    --boton-color-naranja: #ff4400cb;
+    --boton-color-naranja-osc: #ff440090;
+    --boton-color-naranja-claro: #ffaa66cb; 
+    --boton-color-borrar: #ae2727;
+    --boton-color-borrar-osc: #ae27279d;
+    --header-color: #F6F8FA;
+    --color-bordes-layout: #f2f3f6;
+    --color-bordes-targetas: #31545D;
+    --fondo-de-botones: #262C36;
+    --color-footer:#F6F8FA;
+    --color-categoria: #00C4F5;
+    --color-categoria-osc: #00c4f598;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+    font-family: var(--font-family); 
+}
+
+body.tema-oscuro {
+    --fondo-principal: #051C25;
+    --texto-principal: #D0D5DB;
+    --fondo-cajas: #002C36; 
+    --borde-cajas: #444444;
+    --header-color: #051C25;
+    --color-bordes-layout: #1D323A;
+    --color-footer: #0D1117;
+    --color-descripcion: #aaaaaa;
+}
+
+body.tema-oscuro .header-izq img {
+    filter: invert(1) brightness(2);
+}
+
+body.tema-oscuro #btn-tema {
+    color: #ffffff;
+}
+
+body {
+    background-color: var(--fondo-principal);
+    color: var(--texto-principal);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,h2,h3,h4{
+    color:var(--texto-principal);
+}
+
+header{
+    grid-area: header;
+    background-color: var(--header-color); 
+    color: white; 
+    padding: 15px 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    position: sticky;
+    border-bottom: 1px solid var(--color-bordes-layout);
+}
+
+
+@media (max-width: 767px) {
+    .header-acciones {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    header .header-acciones {
+        width: auto;
+        justify-content: flex-end; 
+    }
+}
+
+.mi-tarjeta {
+    background-color: var(--fondo-cajas);
+    color: var(--texto-principal);
+    border-color: var(--color-bordes-targetas);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    width: 280px;
+}
+
+body.tema-oscuro .text-muted {
+    color:  var(--color-descripcion) !important;
+}
+
+.btn-tema {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    color: var(--texto-principal);
+}
+
+.btn-tema:hover {
+    transform: scale(1.1);
+}
+
+.header-izq { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+}
+
+.header-izq img { 
+    width: 40px; 
+}
+
+.footer-f{
+    background-color: var(--color-footer);
+}
+
+.btn-cantidad {
+    padding: 5px;
+    min-width: 30px;
+    background-color: transparent;
+    border: 2px solid var(--boton-color-naranja);
+    color: var(--texto-principal);
+    border-radius: 3px;
+}
+
+.btn-cantidad:hover {
+    background-color: var(--boton-color-naranja);
+    border: 2px solid var(--boton-color-naranja);
+    color: var(--fondo-principal);
+    border-radius: 3px;
+}
